@@ -1,0 +1,183 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "project2",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.19.6",
+      "toolsId": "d244e7b7-3098-4cb7-9107-4bb708ec8550"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/my/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "project2.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "PatientList",
+          "target": [
+            "PatientList"
+          ]
+        },
+        {
+          "pattern": "Patient({key}):?query:",
+          "name": "PatientObjectPage",
+          "target": [
+            "PatientList",
+            "PatientObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+        "PatientList": {
+          "type": "Component",
+          "id": "PatientList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Patient",
+              "variantManagement": "Page",
+              "navigation": {
+                "Patient": {
+                  "detail": {
+                    "route": "PatientObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "actions": {
+                    "Custom": {
+                      "press": "project2.ext.controller.Custom.custom",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Custom"
+                    },
+                    "New": {
+                      "press": "project2.ext.controller.New.newAjax",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "new",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "Custom"
+                      }
+                    }
+                  },
+                  "tableSettings": {
+                    "widthIncludingColumnHeader": true,
+                    "type": "GridTable",
+                    "personalization": {
+                      "filter": true
+                    }
+                  },
+                  "columns": {
+                    "DataField::PaymentStatus": {
+                      "availability": "Default",
+                      "widthIncludingColumnHeader": true
+                    }
+                  }
+                }
+              },
+              "hideFilterBar": false
+            }
+          }
+        },
+        "PatientObjectPage": {
+          "type": "Component",
+          "id": "PatientObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Patient"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {},
+    "macros": {
+      "table": {}
+    }
+  }
+}

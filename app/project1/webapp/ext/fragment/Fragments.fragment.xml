@@ -1,0 +1,15 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:macros="sap.fe.macros">
+    <VBox id="_IDGenVBox" core:require="{ handler: 'project1/ext/fragment/Fragments'}" class="sapUiSmallMargin">
+        
+        <!-- Input fields for patient details (user enters values) -->
+        <Input id="patientId" placeholder="Enter Patient ID" type="Number"/>
+        <Input id="patientName" placeholder="Enter Patient Name"/>
+        <Input id="patientNo" placeholder="Enter Patient Number"/>
+        <Input id="paymentStatus" placeholder="Enter Payment Status"/>
+        <Input id="patientAge" placeholder="Enter Patient Age" type="Number"/>
+        
+        <!-- Submit button -->
+        <Button id="_IDGenButton" text="Submit" press="handler.onPress" />
+
+    </VBox>
+</core:FragmentDefinition>
